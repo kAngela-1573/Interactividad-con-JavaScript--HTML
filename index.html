@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>CompraYa! | Tu tiendita de abarrotes</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Modal de bienvenida (interacción 1) -->
+    <div id="welcomeModal" class="modal-bienvenida">
+        <div class="modal-content">
+            <span style="font-size: 3rem;">🏪✨</span>
+            <h2>¡Bienvenidx a CompraYa!</h2>
+            <p>Tu tiendita de abarrotes confiable</p>
+            <p>🎁 <strong>10% off</strong> en tu primera compra (solo hoy)</p>
+            <button class="close-modal" id="closeWelcomeBtn">¡A comprar!</button>
+        </div>
+    </div>
+
+    <!-- Cabecera con contador de carrito (interactivo) -->
+    <header>
+        <nav>
+            <div>
+                <h1>CompraYa! <span style="font-size: 0.9rem;">🛍️</span></h1>
+                <span>tu tiendita de abarrotes online!</span>
+            </div>
+            <ul>
+                <li><a href="#" id="navInicio">Inicio</a></li>
+                <li><a href="#productos" id="navProductos">Abarrotes</a></li>
+                <li><a href="#nosotros">La tiendita</a></li>
+                <li><a href="#redes">Redes</a></li>
+                <li>
+                    <div class="carrito-header">
+                        🛒 Carrito 
+                        <span id="cartCount" class="cart-badge">0</span>
+                    </div>
+                </li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <!-- Hero -->
+        <section>
+            <div>
+                <div>
+                    <h2>La esquina más <span>sabrosa</span> del barrio</h2>
+                    <p>CompraYa! es tu tiendita de confianza: abarrotes, bebidas, snacks y más. Siempre frescos, siempre cerca.</p>
+                    <button id="verOfertasBtn" class="btn-oferta">Ver ofertas 🛒</button>
+                </div>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1604719312566-8912e9227c6a?w=800&h=800&fit=crop"
+                         alt="Tiendita de abarrotes con productos coloridos">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Productos -->
+        <section id="productos">
+            <h2>Nuestra tienda 🛒</h2>
+            <div class="productos-grid" id="productosGrid">
+                <!-- Los artículos se cargan dinámicamente con JS para tener control de interacciones -->
+            </div>
+        </section>
+
+        <!-- Nosotros -->
+        <section id="nosotros">
+            <div class="nosotros-container">
+                <div class="nosotros-texto">
+                    <h3>📦 Más que una tiendita</h3>
+                    <p><strong>CompraYa!</strong> nació en el corazón del barrio para acercar los mejores productos de despensa a tu hogar. Somos una tiendita de abarrotes moderna con la calidez de siempre.</p>
+                    <p>Contamos con productos de primera necesidad, snacks, bebidas, limpieza y más. Atención personalizada, precios justos y entregas rápidas en la zona.</p>
+                    <ul>
+                        <li>Venta por unidad y por mayor</li>
+                        <li>Despacho a domicilio sin costo en compras +$15.000</li>
+                        <li>Aceptamos efectivo, transferencia y tarjetas</li>
+                        <li>Abarrotes frescos todos los días</li>
+                    </ul>
+                    <button id="descubrePromoBtn" style="width: auto; margin-top: 1rem; padding: 0.6rem 1.5rem;">🎁 Descubre promoción oculta</button>
+                </div>
+                <figure>
+                    <img src="https://images.unsplash.com/photo-1578916171728-46686eac8d58?w=500&h=500&fit=crop"
+                         alt="Interior de tiendita de abarrotes con estantes">
+                </figure>
+            </div>
+        </section>
+
+        <!-- Redes Sociales -->
+        <section id="redes">
+            <h2>📱 Seguinos en redes</h2>
+            <p>Enterate de promos, días de descuento y nuevos productos</p>
+            <div class="redes-grid" id="redesContainer">
+                <!-- Redes con interacción -->
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <div>
+            <address>
+                <h2>CompraYa!</h2>
+                <p>Tu tiendita de abarrotes de confianza</p>
+                <p>📞 +51 987 654 321 | ✉️ hola@compraya.pe</p>
+            </address>
+        </div>
+        <p>© 2025 CompraYa! Market de Barrio - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // ==================== DATOS DE PRODUCTOS ====================
+        const productosData = [
+            { id: 1, nombre: "Arroz de Grano", descripcion: "Arroz súper extra, 5kg. Ideal para la familia.", precio: 6.50, img: "https://plazavea.vteximg.com.br/arquivos/ids/27552446-450-450/433778.jpg?v=638313120991600000" },
+            { id: 2, nombre: "Frijoles Negros", descripcion: "Bolsa 1kg, fuente de proteína.", precio: 2.50, img: "https://wongfood.vtexassets.com/arquivos/ids/155999/Frijol-Negro-Costeno-Bolsa-500-g-37213.jpg?v=636052204966370000" },
+            { id: 3, nombre: "Leche Entera", descripcion: "1 litro, pasteurizada. Frescura garantizada.", precio: 8.00, img: "https://plazavea.vteximg.com.br/arquivos/ids/33440156-418-418/358217.jpg" },
+            { id: 4, nombre: "Galletas Chip", descripcion: "Pack 6 unidades, crujientes y deliciosas.", precio: 1.00, img: "https://oechsle.vteximg.com.br/arquivos/ids/1890475-1000-1000/image-66975c1cc44a4f52a0273276dd367607.jpg?v=637495396890400000" },
+            { id: 5, nombre: "Gaseosa 500 ml", descripcion: "Gaseosa sabor cola, bien heladita.", precio: 3.50, img: "https://hablacausa.com.pe/wp-content/uploads/2025/03/Gaseosas-personales.jpg" },
+            { id: 6, nombre: "Harina de Trigo", descripcion: "1kg, ideal para pan casero.", precio: 4.50, img: "https://assets.bo-management.cord.pe/public/images/70b04d40-40a1-4277-af06-dfb77e2857fc-680_0.jpeg" }
+        ];
+
+        // Carrito
+        let carrito = [];
+
+        // Elementos del DOM
+        const productosGrid = document.getElementById("productosGrid");
+        const cartCountSpan = document.getElementById("cartCount");
+        const welcomeModal = document.getElementById("welcomeModal");
+        const closeWelcomeBtn = document.getElementById("closeWelcomeBtn");
+
+        // ========== FUNCIÓN NOTIFICACIÓN FLOTANTE (TOAST) ==========
+        function showFloatingMessage(mensaje, tipo = "info") {
+            const toast = document.createElement("div");
+            toast.className = "toast-notification";
+            toast.textContent = mensaje;
+            if (tipo === "success") toast.style.background = "#2e7d32dd";
+            if (tipo === "warning") toast.style.background = "#f4a100dd";
+            if (tipo === "info") toast.style.background = "#ff7b2cdd";
+            document.body.appendChild(toast);
+            setTimeout(() => {
+                toast.remove();
+            }, 2800);
+        }
+
+        // Actualizar contador carrito
+        function updateCartCounter() {
+            const totalItems = carrito.reduce((acc, item) => acc + item.cantidad, 0);
+            cartCountSpan.textContent = totalItems;
+            // Interacción extra: si el carrito tiene más de 3 productos, sugerencia (mensaje flotante solo 1 vez cada cierto tiempo)
+            if (totalItems === 5) {
+                showFloatingMessage("🎉 ¡Ya tienes 5 productos! Llevas 10% adicional en tu próxima compra", "success");
+            }
+        }
+
+        // Agregar producto al carrito (interacción 2: agregar con notificación)
+        function addToCart(productoId) {
+            const producto = productosData.find(p => p.id === productoId);
+            if (!producto) return;
+            const existing = carrito.find(item => item.id === productoId);
+            if (existing) {
+                existing.cantidad++;
+                showFloatingMessage(`➕ +1 ${producto.nombre} · Total: ${existing.cantidad} unidades`, "success");
+            } else {
+                carrito.push({ ...producto, cantidad: 1 });
+                showFloatingMessage(`✨ "${producto.nombre}" añadido al carrito ✨`, "success");
+            }
+            updateCartCounter();
+            // Interacción 7: animación en el contador (efecto visual)
+            cartCountSpan.style.transform = "scale(1.3)";
+            setTimeout(() => { cartCountSpan.style.transform = "scale(1)"; }, 200);
+        }
+
+        // Renderizar productos con botones interactivos
+        function renderProducts() {
+            productosGrid.innerHTML = "";
+            productosData.forEach(prod => {
+                const article = document.createElement("article");
+                article.innerHTML = `
+                    <img src="${prod.img}" alt="${prod.nombre}" loading="lazy">
+                    <div>
+                        <h3>${prod.nombre}</h3>
+                        <p>${prod.descripcion}</p>
+                        <span>S/${prod.precio.toFixed(2)}</span>
+                        <button class="btn-add" data-id="${prod.id}">Añadir al carrito 🛒</button>
+                    </div>
+                `;
+                productosGrid.appendChild(article);
+            });
+            // Asignar eventos a cada botón de producto (interacción principal)
+            document.querySelectorAll(".btn-add").forEach(btn => {
+                btn.addEventListener("click", (e) => {
+                    e.stopPropagation();
+                    const id = parseInt(btn.getAttribute("data-id"));
+                    addToCart(id);
+                });
+            });
+        }
+
+        // Interacción 3: Ver ofertas (botón hero) - scroll suave y mensaje
+        const verOfertasBtn = document.getElementById("verOfertasBtn");
+        if (verOfertasBtn) {
+            verOfertasBtn.addEventListener("click", () => {
+                document.getElementById("productos").scrollIntoView({ behavior: "smooth" });
+                showFloatingMessage("📢 ¡Mira nuestros precios especiales! Lleva 3 productos y ahorra", "info");
+            });
+        }
+
+        // Interacción 4: Promoción oculta en sección nosotros
+        const descubrePromoBtn = document.getElementById("descubrePromoBtn");
+        if (descubrePromoBtn) {
+            descubrePromoBtn.addEventListener("click", () => {
+                showFloatingMessage("🎁 CUPÓN: COMPRAYA10 - 10% de descuento en toda la tienda (válido hoy)", "warning");
+                // Interacción extra: efecto de confeti simulado
+                descubrePromoBtn.textContent = "🎉 Código aplicado! 🎉";
+                setTimeout(() => { descubrePromoBtn.textContent = "🎁 Descubre promoción oculta"; }, 2000);
+            });
+        }
+
+        // Interacción 5: Navegación con mensajes de bienvenida por sección (click en Inicio y Abarrotes)
+        const navInicio = document.getElementById("navInicio");
+        const navProductos = document.getElementById("navProductos");
+        if (navInicio) {
+            navInicio.addEventListener("click", (e) => {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+                showFloatingMessage("🏠 Volviste al inicio. ¡Siempre bienvenido a CompraYa!", "info");
+            });
+        }
+        if (navProductos) {
+            navProductos.addEventListener("click", (e) => {
+                e.preventDefault();
+                document.getElementById("productos").scrollIntoView({ behavior: "smooth" });
+                showFloatingMessage("🍚 ¡Mira nuestros abarrotes frescos! ¿Qué llevas hoy?", "info");
+            });
+        }
+
+        // Interacción 6: Botones de redes sociales con alerta flotante personalizada
+        function setupRedesInteractivas() {
+            const redesContainer = document.getElementById("redesContainer");
+            const redesList = [
+                { nombre: "Instagram", emoji: "📸", url: "https://instagram.com", msg: "📸 ¡Síguenos en Instagram! Promos y sorteos semanales." },
+                { nombre: "Facebook", emoji: "📘", url: "https://facebook.com", msg: "👍 Dale like a CompraYa en Facebook y entérate de todo." },
+                { nombre: "WhatsApp", emoji: "💬", url: "https://wa.me/5491122334455", msg: "💬 ¡Escríbenos por WhatsApp! Pedidos rápidos 24/7." },
+                { nombre: "TikTok", emoji: "🎵", url: "https://tiktok.com", msg: "🎵 Mira nuestros videos en TikTok, retos y descuentos." },
+                { nombre: "Twitter", emoji: "🐦", url: "https://twitter.com", msg: "🐦 Síguenos en Twitter para ofertas flash." }
+            ];
+            redesContainer.innerHTML = "";
+            redesList.forEach(red => {
+                const a = document.createElement("a");
+                a.className = "red-card";
+                a.href = "javascript:void(0);"; // Interceptamos para mostrar mensaje + redirección opcional
+                a.innerHTML = `<span>${red.emoji}</span><span>${red.nombre}</span>`;
+                a.addEventListener("click", (e) => {
+                    e.preventDefault();
+                    showFloatingMessage(red.msg, "info");
+                    // interacción extra: después del mensaje, abrir en nueva pestaña si el usuario confirma (simulación)
+                    setTimeout(() => {
+                        if (confirm(`¿Quieres visitar la página oficial de ${red.nombre}?`)) {
+                            window.open(red.url, "_blank");
+                        } else {
+                            showFloatingMessage("📱 Puedes seguirnos desde la app, gracias por apoyar la tiendita", "info");
+                        }
+                    }, 200);
+                });
+                redesContainer.appendChild(a);
+            });
+        }
+
+        // Interacción 8: botón del carrito (mostrar resumen)
+        const carritoHeaderDiv = document.querySelector(".carrito-header");
+        if (carritoHeaderDiv) {
+            carritoHeaderDiv.style.cursor = "pointer";
+            carritoHeaderDiv.addEventListener("click", () => {
+                if (carrito.length === 0) {
+                    showFloatingMessage("🛒 Tu carrito está vacío. ¡Agrega productos deliciosos!", "warning");
+                } else {
+                    let resumen = "🧾 Carrito de compras:\n";
+                    let total = 0;
+                    carrito.forEach(item => {
+                        resumen += `- ${item.nombre} x${item.cantidad} = S/${(item.precio * item.cantidad).toFixed(2)}\n`;
+                        total += item.precio * item.cantidad;
+                    });
+                    resumen += `\n💰 TOTAL: S/${total.toFixed(2)}`;
+                    alert(resumen);
+                    showFloatingMessage(`Total parcial: S/${total.toFixed(2)}. ¡Finaliza tu pedido!`, "success");
+                }
+            });
+        }
+
+        // Interacción 9: mouse sobre los articles (efecto y mensaje flotante)
+        function agregarEfectosProductosDinamicos() {
+            // Usamos delegación de eventos para los productos que se renderizan dinámicamente
+            document.getElementById("productosGrid").addEventListener("mouseover", (e) => {
+                const article = e.target.closest("article");
+                if (article && !article.hasAttribute("data-tooltip")) {
+                    article.setAttribute("data-tooltip", "true");
+                    // Solo mostramos mensaje la primera vez que pasa mouse sobre cada producto
+                    const nombreProd = article.querySelector("h3")?.innerText;
+                    if (nombreProd) showFloatingMessage(`🤤 ${nombreProd} - ¡delicioso y económico!`, "info");
+                }
+            });
+        }
+
+        // Interacción 10: al hacer scroll mostrar mensaje de 'oferta especial'
+        let scrollMessageShown = false;
+        window.addEventListener("scroll", () => {
+            const productosSection = document.getElementById("productos");
+            if (productosSection) {
+                const rect = productosSection.getBoundingClientRect();
+                if (rect.top < window.innerHeight - 100 && !scrollMessageShown) {
+                    scrollMessageShown = true;
+                    showFloatingMessage("✨ Lleva 2 kg de arroz y 1 de frijol y llévate una gaseosa 500ml GRATIS ✨", "warning");
+                }
+            }
+        });
+
+        // Interacción extra 11: cerrar modal de bienvenida y grabar localStorage que ya vio mensaje
+        if (closeWelcomeBtn) {
+            closeWelcomeBtn.addEventListener("click", () => {
+                welcomeModal.style.display = "none";
+                showFloatingMessage("🎉 ¡Gracias por visitar CompraYa! Revisa nuestras ofertas", "success");
+                localStorage.setItem("comprayaWelcomeSeen", "true");
+            });
+        }
+        // Mostrar modal de bienvenida SOLO si no se ha visto antes
+        if(welcomeModal) {
+            welcomeModal.style.display = "flex";
+        }
+
+        // Interacción 12: Doble click en el footer para mostrar mensaje especial
+        const footerElem = document.querySelector("footer");
+        if(footerElem) {
+            footerElem.addEventListener("dblclick", () => {
+                showFloatingMessage("Gracias por confiar en CompraYa! Tienda 100% peruana!!", "success");
+            });
+        }
+
+        // Interacción con el logo o título (mostrar dato curioso)
+        const logoTitle = document.querySelector("nav div h1");
+        if(logoTitle) {
+            logoTitle.addEventListener("click", () => {
+                showFloatingMessage("🏪 'CompraYa!' nació en 2024 como proyecto de barrio, hoy somos familia", "info");
+            });
+        }
+
+        // Inicializar todas las interacciones
+        function init() {
+            renderProducts();
+            setupRedesInteractivas();
+            agregarEfectosProductosDinamicos();
+            updateCartCounter();
+        }
+        init();
+    </script>
+</body>
+</html>
